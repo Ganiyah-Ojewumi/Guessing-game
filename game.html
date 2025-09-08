@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log('WELCOME TO THE GUESSING GAME')
+        console.log('----------------------------')
+        const computerGuess = Math.floor(Math.random() * (20 - 1 + 1)) + 1;
+
+        let attempt = 5;
+        let number;
+        
+        while(attempt > 0){
+                number = prompt(`Please enter a score between 1 and 20 inclusive`);
+
+                if (number === null){
+                    console.log('Game cancelled');
+                    break;
+                }
+                number = Number(number);
+
+                if(isNaN(number) || number < 1 || number > 20){
+                    console.log('Please enter a valid number')
+                    continue;
+                }
+
+                if(number === computerGuess){
+                    console.log('Yay. You guessed the number right')
+                    break;
+                } else if (number < computerGuess){
+                    console.log(`Too low! Attempt(s) left: ${attempt}`)
+                } else if (number > computerGuess){
+                    console.log(`Too high! Attempt(s) left: ${attempt}`)
+                }
+                attempt--;
+        }
+        if(attempt === 0 && number !== computerGuess){
+        console.log(`Game Over! The correct number was ${computerGuess}`)  
+        }
+        
+    </script>
+</body>
+</html>
